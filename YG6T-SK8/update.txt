@@ -1,11 +1,36 @@
-Posted: 2026-12-13 20:31:04Z
+Posted: 2026-12-13 21:04:05Z
 
-Impact Statement:
-Starting at 18:00 UTC on 13 Dec 2026, multiple Azure services are currently experiencing issues due to an ongoing issue with underlying Storage services across multiple Azure regions.
-The storage layer unavailability is impacting dependent services including Virtual Machines, Virtual Machines Scale Sets, Azure Key Vault, Azure SQL DB, App Services (Web Apps), Azure Container Registry, Azure Data Explorer, Logic Apps, Cosmos DB.
-Customers may be experiencing timeouts, connectivity or resource availability issues across these Azure services.
+What happened
 
-Current Status:
-Teams continue to investigate this through multiple parallel workstreams.
-A mitigation has been identified and is being validated to begin broader mitigation of this issue.
-An update will be provided as events warrant.
+Starting at approximately 17:30 UTC on 13 December 2026, we identified an issue affecting a subset of Azure Storage infrastructure across multiple regions, resulting in storage resources becoming unavailable and causing failures for customers accessing affected resources.
+Other Azure services that depend on the impacted storage infrastructure may also experience disruption.
+
+What we currently understand
+
+Our investigation has identified failures involving a software component responsible for managing the underlying servers that support Azure Storage.
+This component, known as the Host Agent, is unexpectedly terminating or failing to start, causing affected servers to enter an unhealthy state and become unavailable to serve storage requests.
+
+As part of our initial analysis, we eliminated any potential of a cybersecurity event but have identified indications of memory corruption within the agent.
+We also believe the failures may be associated with a recent software or configuration change, based on the timing of the failures and the observed reduction in new failures after deployment activity was paused.
+We have not yet confirmed the specific change or the underlying root cause, and our investigation is continuing.
+
+Mitigation and recovery
+
+As a precaution, we have paused deployment activity across our standard deployment systems to limit further impact while we investigate.
+
+We have identified a potential recovery procedure that clears the affected agent's internal state, restarts the agent, and resets the health status of the underlying server.
+Initial testing has successfully restored a small number of affected servers without requiring a full server reboot.
+
+We are validating this procedure and preparing to apply it more broadly across impacted infrastructure.
+
+Since pausing deployments, we have observed the rate of new server failures stabilize, and early signs of recovery are emerging.
+However, some storage resources remain unavailable, and full service restoration has not yet been achieved.
+
+Next steps
+
+Our immediate priority is restoring affected storage resources safely and at scale while continuing to investigate the underlying cause.
+
+While we do not yet have a confirmed estimate for full recovery, based on the mitigation results observed so far, we are cautiously optimistic that we will be able to provide more information within an hour.
+This remains an early assessment, and the timeline may change as we apply the mitigation more broadly and validate recovery across affected regions.
+
+We will continue to provide updates as recovery progresses and our understanding of the issue improves.
