@@ -1,0 +1,4 @@
+Posted: 2026-12-13 19:21:07Z
+
+We're aware of reports of customers experiencing issues accessing the Azure Storage that we're actively investigating.
+More information will be provided as it is known
