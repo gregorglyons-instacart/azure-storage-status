@@ -1,0 +1,76 @@
+Title: Multiple Azure services experiencing issues across multiple regions
+Status: Active
+Level: Critical
+Mitigation time: 
+Regions:
+  Storage / Australia Central 2: Active
+  Storage / Australia Central: Active
+  Storage / Australia East: Active
+  Storage / Australia Southeast: Active
+  Storage / Austria East: Active
+  Storage / Belgium Central: Active
+  Storage / Brazil South: Active
+  Storage / Brazil Southeast: Active
+  Storage / Canada Central: Active
+  Storage / Canada East: Active
+  Storage / Central India: Active
+  Storage / Central US EUAP: Active
+  Storage / Central US: Active
+  Storage / Chile Central: Active
+  Storage / Denmark East: Active
+  Storage / East Asia: Active
+  Storage / East US 2 EUAP: Active
+  Storage / East US 2: Active
+  Storage / East US 3: Active
+  Storage / East US: Active
+  Storage / France Central: Active
+  Storage / France South: Active
+  Storage / Germany North: Active
+  Storage / Germany West Central: Active
+  Storage / India South Central: Active
+  Storage / Indonesia Central: Active
+  Storage / Israel Central: Active
+  Storage / Israel Northwest: Active
+  Storage / Italy North: Active
+  Storage / Japan East: Active
+  Storage / Japan West: Active
+  Storage / Jio India Central: Active
+  Storage / Jio India West: Active
+  Storage / Korea Central: Active
+  Storage / Korea South: Active
+  Storage / Malaysia South: Active
+  Storage / Malaysia West: Active
+  Storage / Mexico Central: Active
+  Storage / New Zealand North: Active
+  Storage / North Central US: Active
+  Storage / North Europe: Active
+  Storage / Norway East: Active
+  Storage / Norway West: Active
+  Storage / Poland Central: Active
+  Storage / Qatar Central: Active
+  Storage / Saudi Arabia East: Active
+  Storage / South Africa North: Active
+  Storage / South Africa West: Active
+  Storage / South Central US 2: Active
+  Storage / South Central US: Active
+  Storage / South India: Active
+  Storage / Southeast Asia 3: Active
+  Storage / Southeast Asia: Active
+  Storage / Southeast US 3: Active
+  Storage / Spain Central: Active
+  Storage / Sweden Central: Active
+  Storage / Sweden South: Active
+  Storage / Switzerland North: Active
+  Storage / Switzerland West: Active
+  Storage / Taiwan North: Active
+  Storage / Taiwan Northwest: Active
+  Storage / UAE Central: Active
+  Storage / UAE North: Active
+  Storage / UK South: Active
+  Storage / UK West: Active
+  Storage / West Central US: Active
+  Storage / West Europe: Active
+  Storage / West India: Active
+  Storage / West US 2: Active
+  Storage / West US 3: Active
+  Storage / West US: Active

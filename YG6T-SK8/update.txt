@@ -1,37 +1,90 @@
-Posted: 2026-12-13 21:29:50Z
+Posted: 2026-12-13 22:50:05Z
 
 What happened
 
-Starting at approximately 17:30 UTC on 13 December 2026, we identified an issue affecting a subset of Azure Storage infrastructure across multiple regions, resulting in storage resources becoming unavailable and causing failures for customers accessing affected resources.
+Starting at approximately 17:30 UTC on 13 December 2026, we identified an issue affecting a subset of Azure Storage infrastructure across multiple regions, resulting in some storage resources becoming unavailable and causing failures for customers accessing affected resources.
 Other Azure services that depend on the impacted storage infrastructure may also experience disruption.
 
 What we currently understand
 
 Our investigation has identified failures involving a software component responsible for managing the underlying servers that support Azure Storage.
-This component, known as the Host Agent, is unexpectedly terminating or failing to start, causing affected servers to enter an unhealthy state and become unavailable to serve storage requests.
+This component, known as the Host Agent (RDAgent), is unexpectedly terminating or failing to start, causing affected servers to enter an unhealthy state and become unavailable to serve storage requests.
 
-Our initial analysis has found no evidence of a cybersecurity event, though we have identified indications of memory corruption within the agent.
-Based on the timing of the issue and a drop in new failures after we paused deployments, the failures appear linked to a recent software or configuration change.
-We have not yet confirmed the specific change or underlying root cause, and our investigation is ongoing.
+Our initial analysis has found no evidence of a cybersecurity event.
+We have identified indications of memory corruption within the Host Agent, which may explain why it is failing to start or remain operational.
+
+Based on the timing of the issue and the reduction in new server failures after deployment activity was paused, we believe the failures may be associated with a recent software or configuration change.
+However, we have not yet confirmed the specific change or the underlying root cause, and our investigation is continuing.
 
 Mitigation and recovery
 
-Since pausing deployment activity across our standard deployment systems, we have confirmed that the rate of new server failures has stabilized, limiting further impact.
+As a precaution, we paused deployment activity across our standard deployment systems to limit further impact while investigating the cause.
+Following this action, the rate of new server failures stabilized, helping contain further expansion of the incident.
+We have validated a recovery procedure that clears the affected Host Agent's internal state, restarts the agent, and resets the health status of the underlying server.
+This procedure has successfully restored affected servers without requiring a full reboot, and the servers monitored following recovery have remained healthy.
 
-We have also made progress validating our recovery procedure, which clears the affected Host Agent's internal state, restarts the agent, and resets the health status of the underlying server.
-This procedure has successfully restored several affected servers, which have remained healthy following recovery.
-We are now working to automate and apply this procedure in parallel across impacted infrastructure.
+Recovery teams are now applying this procedure across affected storage infrastructure using manual and scripted approaches.
+In parallel, we are working to expand automated recovery across impacted infrastructure.
+While some automation and deployment tooling challenges remain, these have not prevented recovery work from progressing.
 
-We are beginning to observe early signs of recovery, including a reduction in Azure SQL Database I/O errors.
-However, recovery is not yet widespread, and some storage resources and dependent services remain unavailable.
+We continue to observe incremental recovery, with some customers already experiencing improvements.
+Dependent services, including Azure SQL Database, are also reporting early signs of recovery in some regions.
+However, recovery is uneven, and some customers continue to experience storage unavailability, intermittent failures, or disruption to dependent services.
 
-While these results are encouraging, we do not yet have a reliable estimate for full service restoration.
-We expect to gain greater confidence in the recovery timeline as we apply the mitigation more broadly and validate that affected storage resources and dependent services are recovering.
+We currently estimate that full recovery across all affected customers will take at least three hours.
+This remains a preliminary estimate rather than a confirmed restoration time.
+Individual recovery timelines will vary depending on the affected infrastructure, and some customers may recover sooner.
+We will continue to reassess this estimate as recovery progresses.
+
+Options for customers experiencing continued impact
+
+While Microsoft continues recovery efforts, customers with existing redundancy and disaster recovery configurations may have options to restore availability before their affected infrastructure is fully recovered.
+These options depend on how storage accounts and applications are configured, as well as the health of the regions, availability zones, and dependent services involved.
+
+Regional failover using geo-redundant storage (GRS)
+
+Customers whose storage accounts are configured with supported geo-redundancy options, including GRS, GZRS, RA-GRS, or RA-GZRS, may be able to initiate a customer-managed failover to their paired secondary region.
+However, because this incident affects multiple Azure regions, some secondary regions are also experiencing disruption.
+Before initiating failover, customers should verify that their secondary region and required dependent services are healthy and that their storage account supports the operation.
+An unplanned failover can result in data loss because replication between regions is asynchronous.
+Customers should review their last synchronization time, recovery requirements, and potential consequences before proceeding.
+
+For instructions and important considerations, please see
+
+- Initiate a storage account failover  Azure Storage
+
+- Azure Storage disaster recovery planning and failover
+
+Availability zone resilience using zone-redundant storage (ZRS)
+
+Customers using ZRS benefit from synchronous replication across multiple availability zones within a region.
+Azure Storage is designed to maintain access to data when an individual availability zone becomes unavailable, without requiring customers to manually fail over the storage account between zones.
+For applications deployed across availability zones, customers may also be able to redirect application traffic or recover workloads in a healthy zone, provided their application architecture and dependent resources support this.
+ZRS itself does not provide a customer-initiated storage-account failover to a selected availability zone.
+Customers should verify the health of their workload's target zone and dependencies before taking action.
+
+For more information, please see Data redundancy  Azure Storage.
+
+Important considerations before failover:
+
+Our assessment of regional impact indicates that several Azure paired regions are also experiencing storage failures.
+This means failover may not improve availability in every case.
+Customers considering failover should:
+
+- Confirm that their intended secondary region or availability zone is not experiencing relevant service impact.
+
+- Verify that their storage account, application, and dependent services support the intended recovery operation.
+
+- Consider the potential for data loss or application inconsistency during an unplanned regional failover.
+
+- Validate application connectivity and functionality after any recovery action.
+
+We recommend checking the Azure Status page and Azure Service Health for the latest available information before making changes.
 
 Next steps
 
-Our immediate priority is scaling the validated recovery procedure while continuing to investigate the underlying cause of the Host Agent failures.
+Our immediate priority remains restoring affected storage resources safely and at scale while continuing to investigate the underlying cause of the Host Agent failures.
 
-Although we have made progress, we do not yet have a reliable estimate for full service restoration.
-We expect to gain greater confidence in the recovery timeline as we validate the procedure across more affected infrastructure.
-We will continue to share updates as recovery progresses.
+We are working to apply the validated recovery procedure across affected infrastructure in parallel, while monitoring server health, storage availability, and recovery of dependent Azure services.
+
+We will continue to provide updates on recovery progress, affected regions, and any changes to our estimated recovery timeline as we gain greater confidence in the effectiveness and pace of mitigation.
