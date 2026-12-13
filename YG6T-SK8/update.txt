@@ -1,4 +1,4 @@
-Posted: 2026-12-13 21:04:05Z
+Posted: 2026-12-13 21:29:50Z
 
 What happened
 
@@ -10,27 +10,28 @@ What we currently understand
 Our investigation has identified failures involving a software component responsible for managing the underlying servers that support Azure Storage.
 This component, known as the Host Agent, is unexpectedly terminating or failing to start, causing affected servers to enter an unhealthy state and become unavailable to serve storage requests.
 
-As part of our initial analysis, we eliminated any potential of a cybersecurity event but have identified indications of memory corruption within the agent.
-We also believe the failures may be associated with a recent software or configuration change, based on the timing of the failures and the observed reduction in new failures after deployment activity was paused.
-We have not yet confirmed the specific change or the underlying root cause, and our investigation is continuing.
+Our initial analysis has found no evidence of a cybersecurity event, though we have identified indications of memory corruption within the agent.
+Based on the timing of the issue and a drop in new failures after we paused deployments, the failures appear linked to a recent software or configuration change.
+We have not yet confirmed the specific change or underlying root cause, and our investigation is ongoing.
 
 Mitigation and recovery
 
-As a precaution, we have paused deployment activity across our standard deployment systems to limit further impact while we investigate.
+Since pausing deployment activity across our standard deployment systems, we have confirmed that the rate of new server failures has stabilized, limiting further impact.
 
-We have identified a potential recovery procedure that clears the affected agent's internal state, restarts the agent, and resets the health status of the underlying server.
-Initial testing has successfully restored a small number of affected servers without requiring a full server reboot.
+We have also made progress validating our recovery procedure, which clears the affected Host Agent's internal state, restarts the agent, and resets the health status of the underlying server.
+This procedure has successfully restored several affected servers, which have remained healthy following recovery.
+We are now working to automate and apply this procedure in parallel across impacted infrastructure.
 
-We are validating this procedure and preparing to apply it more broadly across impacted infrastructure.
+We are beginning to observe early signs of recovery, including a reduction in Azure SQL Database I/O errors.
+However, recovery is not yet widespread, and some storage resources and dependent services remain unavailable.
 
-Since pausing deployments, we have observed the rate of new server failures stabilize, and early signs of recovery are emerging.
-However, some storage resources remain unavailable, and full service restoration has not yet been achieved.
+While these results are encouraging, we do not yet have a reliable estimate for full service restoration.
+We expect to gain greater confidence in the recovery timeline as we apply the mitigation more broadly and validate that affected storage resources and dependent services are recovering.
 
 Next steps
 
-Our immediate priority is restoring affected storage resources safely and at scale while continuing to investigate the underlying cause.
+Our immediate priority is scaling the validated recovery procedure while continuing to investigate the underlying cause of the Host Agent failures.
 
-While we do not yet have a confirmed estimate for full recovery, based on the mitigation results observed so far, we are cautiously optimistic that we will be able to provide more information within an hour.
-This remains an early assessment, and the timeline may change as we apply the mitigation more broadly and validate recovery across affected regions.
-
-We will continue to provide updates as recovery progresses and our understanding of the issue improves.
+Although we have made progress, we do not yet have a reliable estimate for full service restoration.
+We expect to gain greater confidence in the recovery timeline as we validate the procedure across more affected infrastructure.
+We will continue to share updates as recovery progresses.
