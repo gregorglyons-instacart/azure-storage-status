@@ -1,4 +1,4 @@
-Posted: 2026-12-14 02:10:55Z
+Posted: 2026-12-14 02:54:10Z
 
 What happened
 
@@ -18,11 +18,11 @@ However, we have not yet confirmed the specific change or the underlying root ca
 
 Mitigation and recovery
 
-We see a strong signs of recovery across regions and services with approximately 80% of impacted VMs recovered.
-SQL DB, MySQL, and other data platforms continue to see steady improvements.
-We continue rolling this recovery procedure for next set of storage stamps.
-The recovery process is designed to run in parallel across impacted storage clusters, allowing us to accelerate restoration beyond the manual recovery efforts already underway.
-We will continue to monitor the results closely to confirm that recovered servers remain healthy and that storage availability improves.
+We continue to observe strong recovery across impacted regions and services, following the broad application of our automated recovery procedure.
+The activity responsible for triggering the issue has been identified and stopped, and the recovery procedure has now been applied across the impacted storage infrastructure.
+
+Azure Database for PostgreSQL has largely recovered, while SQL DB, Cosmos DB, and other dependent services continue to report strong improvements in availability.
+A tail of resources may require additional recovery time or intervention before full mitigation is declared.
 
 Next steps
 
