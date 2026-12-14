@@ -1,76 +1,76 @@
-Title: Multiple Azure services experiencing issues across multiple regions
-Status: Active
-Level: Critical
+Title: Mitigated - Azure Storage experiencing issues across multiple regions
+Status: Resolved
+Level: Warning
 Mitigation time: 
 Regions:
-  Storage / Australia Central 2: Active
-  Storage / Australia Central: Active
-  Storage / Australia East: Active
-  Storage / Australia Southeast: Active
-  Storage / Austria East: Active
-  Storage / Belgium Central: Active
-  Storage / Brazil South: Active
-  Storage / Brazil Southeast: Active
-  Storage / Canada Central: Active
-  Storage / Canada East: Active
-  Storage / Central India: Active
-  Storage / Central US EUAP: Active
-  Storage / Central US: Active
-  Storage / Chile Central: Active
-  Storage / Denmark East: Active
-  Storage / East Asia: Active
-  Storage / East US 2 EUAP: Active
-  Storage / East US 2: Active
-  Storage / East US 3: Active
-  Storage / East US: Active
-  Storage / France Central: Active
-  Storage / France South: Active
-  Storage / Germany North: Active
-  Storage / Germany West Central: Active
-  Storage / India South Central: Active
-  Storage / Indonesia Central: Active
-  Storage / Israel Central: Active
-  Storage / Israel Northwest: Active
-  Storage / Italy North: Active
-  Storage / Japan East: Active
-  Storage / Japan West: Active
-  Storage / Jio India Central: Active
-  Storage / Jio India West: Active
-  Storage / Korea Central: Active
-  Storage / Korea South: Active
-  Storage / Malaysia South: Active
-  Storage / Malaysia West: Active
-  Storage / Mexico Central: Active
-  Storage / New Zealand North: Active
-  Storage / North Central US: Active
-  Storage / North Europe: Active
-  Storage / Norway East: Active
-  Storage / Norway West: Active
-  Storage / Poland Central: Active
-  Storage / Qatar Central: Active
-  Storage / Saudi Arabia East: Active
-  Storage / South Africa North: Active
-  Storage / South Africa West: Active
-  Storage / South Central US 2: Active
-  Storage / South Central US: Active
-  Storage / South India: Active
-  Storage / Southeast Asia 3: Active
-  Storage / Southeast Asia: Active
-  Storage / Southeast US 3: Active
-  Storage / Spain Central: Active
-  Storage / Sweden Central: Active
-  Storage / Sweden South: Active
-  Storage / Switzerland North: Active
-  Storage / Switzerland West: Active
-  Storage / Taiwan North: Active
-  Storage / Taiwan Northwest: Active
-  Storage / UAE Central: Active
-  Storage / UAE North: Active
-  Storage / UK South: Active
-  Storage / UK West: Active
-  Storage / West Central US: Active
-  Storage / West Europe: Active
-  Storage / West India: Active
-  Storage / West US 2: Active
-  Storage / West US 3: Active
-  Storage / West US: Active
+  Storage / Australia Central 2: Resolved
+  Storage / Australia Central: Resolved
+  Storage / Australia East: Resolved
+  Storage / Australia Southeast: Resolved
+  Storage / Austria East: Resolved
+  Storage / Belgium Central: Resolved
+  Storage / Brazil South: Resolved
+  Storage / Brazil Southeast: Resolved
+  Storage / Canada Central: Resolved
+  Storage / Canada East: Resolved
+  Storage / Central India: Resolved
+  Storage / Central US EUAP: Resolved
+  Storage / Central US: Resolved
+  Storage / Chile Central: Resolved
+  Storage / Denmark East: Resolved
+  Storage / East Asia: Resolved
+  Storage / East US 2 EUAP: Resolved
+  Storage / East US 2: Resolved
+  Storage / East US 3: Resolved
+  Storage / East US: Resolved
+  Storage / France Central: Resolved
+  Storage / France South: Resolved
+  Storage / Germany North: Resolved
+  Storage / Germany West Central: Resolved
+  Storage / India South Central: Resolved
+  Storage / Indonesia Central: Resolved
+  Storage / Israel Central: Resolved
+  Storage / Israel Northwest: Resolved
+  Storage / Italy North: Resolved
+  Storage / Japan East: Resolved
+  Storage / Japan West: Resolved
+  Storage / Jio India Central: Resolved
+  Storage / Jio India West: Resolved
+  Storage / Korea Central: Resolved
+  Storage / Korea South: Resolved
+  Storage / Malaysia South: Resolved
+  Storage / Malaysia West: Resolved
+  Storage / Mexico Central: Resolved
+  Storage / New Zealand North: Resolved
+  Storage / North Central US: Resolved
+  Storage / North Europe: Resolved
+  Storage / Norway East: Resolved
+  Storage / Norway West: Resolved
+  Storage / Poland Central: Resolved
+  Storage / Qatar Central: Resolved
+  Storage / Saudi Arabia East: Resolved
+  Storage / South Africa North: Resolved
+  Storage / South Africa West: Resolved
+  Storage / South Central US 2: Resolved
+  Storage / South Central US: Resolved
+  Storage / South India: Resolved
+  Storage / Southeast Asia 3: Resolved
+  Storage / Southeast Asia: Resolved
+  Storage / Southeast US 3: Resolved
+  Storage / Spain Central: Resolved
+  Storage / Sweden Central: Resolved
+  Storage / Sweden South: Resolved
+  Storage / Switzerland North: Resolved
+  Storage / Switzerland West: Resolved
+  Storage / Taiwan North: Resolved
+  Storage / Taiwan Northwest: Resolved
+  Storage / UAE Central: Resolved
+  Storage / UAE North: Resolved
+  Storage / UK South: Resolved
+  Storage / UK West: Resolved
+  Storage / West Central US: Resolved
+  Storage / West Europe: Resolved
+  Storage / West India: Resolved
+  Storage / West US 2: Resolved
+  Storage / West US 3: Resolved
+  Storage / West US: Resolved
