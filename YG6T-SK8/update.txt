@@ -1,4 +1,4 @@
-Posted: 2026-12-14 00:15:12Z
+Posted: 2026-12-14 02:10:55Z
 
 What happened
 
@@ -18,20 +18,17 @@ However, we have not yet confirmed the specific change or the underlying root ca
 
 Mitigation and recovery
 
-As a precaution, we paused deployment activity across our standard deployment systems to limit further impact while investigating the underlying cause.
-Following this action, the rate of new server failures stabilized, helping contain further expansion of the incident.
-
-We have now successfully validated a recovery procedure that clears the affected Host Agent's internal state, restarts the agent, and resets the health status of the underlying server.
-Testing has confirmed that this procedure restores affected servers without requiring a full reboot, and the servers monitored following recovery have remained healthy.
-
-We have started rolling out this validated recovery procedure across affected Azure Storage infrastructure.
+We see a strong signs of recovery across regions and services with approximately 80% of impacted VMs recovered.
+SQL DB, MySQL, and other data platforms continue to see steady improvements.
+We continue rolling this recovery procedure for next set of storage stamps.
 The recovery process is designed to run in parallel across impacted storage clusters, allowing us to accelerate restoration beyond the manual recovery efforts already underway.
 We will continue to monitor the results closely to confirm that recovered servers remain healthy and that storage availability improves.
-Within about 30 minutes we should be able to communicate an estimated time when we believe this will be rolled out to all impacted resources.
 
 Next steps
 
 Our immediate priority remains restoring affected storage resources safely and at scale while continuing to investigate the underlying cause of the Host Agent failures.
 
-We are working to apply the validated recovery procedure across affected infrastructure in parallel, while monitoring server health, storage availability, and recovery of dependent Azure services.
-We will provide an update on recovery progress within the next 30 minutes.
+We are closely monitoring the rollout procedure as resources and services across regions continue to recover.
+There is a subset of stamps which need additional investigation and manual recovery effort and are being worked in parallel.
+
+We will continue to provide more updates on overall recovery status or as events warrant.
